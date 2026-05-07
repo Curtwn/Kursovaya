@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ателье «Силуэт» – пошив и ремонт одежды</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #3a2e26;
+            background-color: #faf6f1;
+            line-height: 1.6;
+        }
+
+        /* ========== Шапка ========== */
+        header {
+            background-color: #6b4f3f;
+            color: white;
+            padding: 18px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .logo span {
+            color: #e8c39e;
+            font-style: italic;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+        }
+        nav a:hover {
+            color: #e8c39e;
+            border-bottom-color: #e8c39e;
+        }
+
+        /* ========== Баннер ========== */
+        .banner {
+            position: relative;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(rgba(58, 40, 30, 0.55), rgba(58, 40, 30, 0.75)),
+                url('images/banner.jpg') center/cover no-repeat,
+                linear-gradient(135deg, #8b6f5c 0%, #6b4f3f 100%);
+            padding: 80px 20px;
+        }
+        .banner-content {
+            max-width: 700px;
+        }
+        .banner h1 {
+            font-size: 44px;
+            margin-bottom: 18px;
+            font-weight: bold;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            letter-spacing: 0.5px;
+        }
+        .banner-subtitle {
+            font-style: italic;
+            font-size: 18px;
+            color: #e8c39e;
+            margin-bottom: 12px;
+        }
+        .banner p {
+            font-size: 17px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #e8c39e;
+            color: #3a2e26;
+            padding: 13px 32px;
+            text-decoration: none;
+            border: 2px solid #e8c39e;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: inherit;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background-color: transparent;
+            color: #e8c39e;
+        }
+        .btn-primary {
+            background-color: #6b4f3f;
+            color: white;
+            border-color: #6b4f3f;
+        }
+        .btn-primary:hover {
+            background-color: #543d30;
+            border-color: #543d30;
+            color: white;
+        }
+
+        /* ========== Секции ========== */
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-title h2 {
+            color: #6b4f3f;
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+        .section-title .subtitle {
+            color: #a08070;
+            font-style: italic;
+            font-size: 16px;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: #e8c39e;
+            margin: 18px auto 0;
+        }
+
+        /* ========== О нас ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-image {
+            width: 100%;
+            height: 420px;
+            background:
+                url('images/about.jpg') center/cover no-repeat,
+                linear-gradient(135deg, #d4b89a, #a08070);
+            box-shadow: 8px 8px 0 #e8c39e;
+        }
+        .about-text-wrap p {
+            font-size: 16px;
+            margin-bottom: 16px;
+            color: #4a3c33;
+        }
+        .about-features {
+            display: flex;
+            gap: 30px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        .feature-item {
+            text-align: center;
+        }
+        .feature-number {
+            font-size: 36px;
+            color: #6b4f3f;
+            font-weight: bold;
+            display: block;
+        }
+        .feature-label {
+            font-size: 13px;
+            color: #a08070;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========== Услуги ========== */
+        #services {
+            background-color: #f3ebe1;
+            max-width: none;
+            margin: 0;
+        }
+        #services .services-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            background-color: white;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(107, 79, 63, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(107, 79, 63, 0.2);
+        }
+        .service-image {
+            width: 100%;
+            height: 200px;
+            background-color: #d4b89a;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .service-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.15));
+        }
+        .service-card:nth-child(1) .service-image { background-image: url('images/service-sewing.jpg'); }
+        .service-card:nth-child(2) .service-image { background-image: url('images/service-repair.jpg'); }
+        .service-card:nth-child(3) .service-image { background-image: url('images/service-fitting.jpg'); }
+        .service-card:nth-child(4) .service-image { background-image: url('images/service-curtains.jpg'); }
+        .service-card:nth-child(5) .service-image { background-image: url('images/service-ironing.jpg'); }
+        .service-card:nth-child(6) .service-image { background-image: url('images/service-corporate.jpg'); }
+
+        .service-body {
+            padding: 22px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card h3 {
+            color: #6b4f3f;
+            margin-bottom: 10px;
+            font-size: 20px;
+            font-weight: normal;
+        }
+        .service-card p {
+            font-size: 15px;
+            color: #4a3c33;
+            flex-grow: 1;
+        }
+
+        /* ========== Прайс ========== */
+        .price-table-wrap {
+            background-color: white;
+            box-shadow: 0 2px 12px rgba(107, 79, 63, 0.1);
+            overflow: hidden;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table th {
+            background-color: #6b4f3f;
+            color: white;
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+        table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #f3ebe1;
+            font-size: 15px;
+        }
+        table tr:nth-child(even) td {
+            background-color: #faf6f1;
+        }
+        table tr:last-child td {
+            border-bottom: none;
+        }
+        table td:last-child {
+            color: #6b4f3f;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        /* ========== Портфолио ========== */
+        #portfolio {
+            background-color: #f3ebe1;
+            max-width: none;
+            margin: 0;
+        }
+        #portfolio .portfolio-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .portfolio {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .portfolio-item {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            background-color: #d4b89a;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .portfolio-item:nth-child(1) { background-image: url('images/work-1.jpg'); }
+        .portfolio-item:nth-child(2) { background-image: url('images/work-2.jpg'); }
+        .portfolio-item:nth-child(3) { background-image: url('images/work-3.jpg'); }
+        .portfolio-item:nth-child(4) { background-image: url('images/work-4.jpg'); }
+        .portfolio-item:nth-child(5) { background-image: url('images/work-5.jpg'); }
+        .portfolio-item:nth-child(6) { background-image: url('images/work-6.jpg'); }
+
+        .portfolio-item:hover {
+            transform: scale(1.02);
+        }
+        .portfolio-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(60, 40, 30, 0.75));
+            transition: opacity 0.3s;
+        }
+        .portfolio-item .caption {
+            position: absolute;
+            bottom: 18px;
+            left: 18px;
+            right: 18px;
+            color: white;
+            font-style: italic;
+            font-size: 16px;
+            z-index: 2;
+        }
+
+        /* ========== Форма заявки ========== */
+        #order {
+            background-color: white;
+        }
+        .order-form {
+            background-color: #faf6f1;
+            padding: 35px 40px;
+            border: 1px solid #e8c39e;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #6b4f3f;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #d4b89a;
+            background-color: white;
+            font-size: 15px;
+            font-family: inherit;
+            color: #3a2e26;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6b4f3f;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+        .form-message {
+            padding: 12px 14px;
+            margin-top: 14px;
+            font-size: 14px;
+            display: none;
+        }
+        .form-message.success {
+            background-color: #e6f3e6;
+            color: #2d5d2d;
+            border-left: 3px solid #4a8b4a;
+        }
+        .form-message.error {
+            background-color: #fae8e8;
+            color: #8b3a3a;
+            border-left: 3px solid #b04848;
+        }
+
+        /* ========== Контакты ========== */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .contact-card {
+            background-color: white;
+            padding: 25px 20px;
+            text-align: center;
+            border: 1px solid #e8c39e;
+            transition: transform 0.3s;
+        }
+        .contact-card:hover {
+            transform: translateY(-3px);
+        }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f3ebe1;
+            border-radius: 50%;
+        }
+        .contact-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: #6b4f3f;
+            fill: none;
+            stroke-width: 2;
+        }
+        .contact-card h4 {
+            color: #6b4f3f;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: normal;
+        }
+        .contact-card p {
+            font-size: 15px;
+            color: #4a3c33;
+        }
+
+        /* ========== Подвал ========== */
+        footer {
+            background-color: #3a2e26;
+            color: #d4b89a;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 0;
+            font-size: 14px;
+        }
+        footer .footer-logo {
+            font-size: 20px;
+            color: white;
+            margin-bottom: 8px;
+        }
+        footer .footer-logo span {
+            color: #e8c39e;
+            font-style: italic;
+        }
+        footer .admin-link {
+            color: #8b6f5c;
+            text-decoration: none;
+            font-size: 12px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        footer .admin-link:hover {
+            color: #e8c39e;
+        }
+
+        /* ========== Модальные окна ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(58, 46, 38, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background-color: white;
+            padding: 30px;
+            max-width: 920px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .modal h2 {
+            color: #6b4f3f;
+            margin-bottom: 22px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8c39e;
+            font-size: 24px;
+            font-weight: normal;
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #6b4f3f;
+        }
+        .modal-close:hover {
+            color: #543d30;
+        }
+
+        /* Форма входа администратора */
+        .login-form {
+            max-width: 360px;
+            margin: 0 auto;
+        }
+        .login-form .form-group {
+            margin-bottom: 16px;
+        }
+        .login-form .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #6b4f3f;
+            font-weight: bold;
+        }
+        .login-form .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d4b89a;
+            font-size: 14px;
+        }
+        .login-error {
+            color: #8b3a3a;
+            background-color: #fae8e8;
+            border-left: 3px solid #b04848;
+            padding: 10px 12px;
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        /* Таблица заявок */
+        .admin-orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        .admin-orders-table th {
+            background-color: #6b4f3f;
+            color: white;
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: normal;
+        }
+        .admin-orders-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f3ebe1;
+            vertical-align: top;
+        }
+        .admin-orders-table tr:nth-child(even) td {
+            background-color: #faf6f1;
+        }
+        .admin-info {
+            font-size: 14px;
+            color: #4a3c33;
+            margin-bottom: 16px;
+        }
+        .admin-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            background-color: #faf6f1;
+            border: 1px solid #e8c39e;
+            padding: 14px 20px;
+            text-align: center;
+            min-width: 130px;
+            flex: 1;
+        }
+        .stat-card .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #6b4f3f;
+        }
+        .stat-card .stat-label {
+            font-size: 12px;
+            color: #a08070;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-small {
+            display: inline-block;
+            background-color: #6b4f3f;
+            color: white;
+            padding: 5px 11px;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: inherit;
+            margin-right: 4px;
+            margin-bottom: 4px;
+        }
+        .btn-small:hover {
+            background-color: #543d30;
+        }
+        .btn-small.btn-danger {
+            background-color: #a94442;
+        }
+        .btn-small.btn-danger:hover {
+            background-color: #843534;
+        }
+        .btn-small.btn-success {
+            background-color: #3c763d;
+        }
+        .btn-small.btn-success:hover {
+            background-color: #2b542c;
+        }
+        .no-orders {
+            text-align: center;
+            color: #a08070;
+            padding: 40px;
+            font-size: 15px;
+            font-style: italic;
+        }
+        .admin-logout {
+            float: right;
+            margin-top: -38px;
+        }
+
+        /* ========== Адаптивность ========== */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+            .banner h1 {
+                font-size: 30px;
+            }
+            .banner {
+                min-height: 360px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-image {
+                height: 280px;
+                box-shadow: 5px 5px 0 #e8c39e;
+            }
+            .order-form {
+                padding: 22px 18px;
+            }
+            section {
+                padding: 40px 18px;
+            }
+            .section-title h2 {
+                font-size: 26px;
+            }
+        }
+        @media (max-width: 480px) {
+            .admin-orders-table {
+                font-size: 11px;
+            }
+            .admin-orders-table th,
+            .admin-orders-table td {
+                padding: 6px;
+            }
+            .admin-stats {
+                flex-direction: column;
+            }
+            .admin-logout {
+                float: none;
+                margin-top: 0;
+                margin-bottom: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo">Ателье «<span>Силуэт</span>»</div>
+        <nav>
+            <ul>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#prices">Цены</a></li>
+                <li><a href="#portfolio">Работы</a></li>
+                <li><a href="#order">Заявка</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- ========== Баннер ========== -->
+<div class="banner">
+    <div class="banner-content">
+        <div class="banner-subtitle">— с 2005 года —</div>
+        <h1>Пошив и ремонт одежды</h1>
+        <p>Индивидуальный пошив, подгонка и реставрация одежды любой сложности. Воплощаем идеи клиентов в жизнь с заботой о каждой детали.</p>
+        <a href="#order" class="btn">Оставить заявку</a>
+    </div>
+</div>
+
+<!-- ========== О нас ========== -->
+<section id="about">
+    <div class="section-title">
+        <h2>О нашем ателье</h2>
+        <div class="subtitle">мастерская с многолетней историей</div>
+    </div>
+    <div class="about-grid">
+        <div class="about-image"></div>
+        <div class="about-text-wrap">
+            <p>Ателье «Силуэт» оказывает услуги по пошиву и ремонту одежды более 20 лет. В нашей команде работают опытные портные и закройщики, что позволяет выполнять заказы любой сложности.</p>
+            <p>Мы специализируемся на индивидуальном пошиве мужской и женской одежды, занимаемся ремонтом и подгонкой готовых изделий. Используем современное оборудование и качественные материалы.</p>
+            <p>Принимаем заказы от частных клиентов и от организаций. Срок выполнения зависит от сложности работы и оговаривается индивидуально.</p>
+            <div class="about-features">
+                <div class="feature-item">
+                    <span class="feature-number">20+</span>
+                    <span class="feature-label">лет опыта</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-number">3000+</span>
+                    <span class="feature-label">довольных клиентов</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-number">15</span>
+                    <span class="feature-label">мастеров</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Услуги ========== -->
+<section id="services">
+    <div class="services-inner">
+        <div class="section-title">
+            <h2>Наши услуги</h2>
+            <div class="subtitle">всё, что вы можете доверить нашим мастерам</div>
+        </div>
+        <div class="services-list">
+            <div class="service-card">
+                <div class="service-image"></div>
+                <div class="service-body">
+                    <h3>Пошив одежды</h3>
+                    <p>Индивидуальный пошив мужской и женской одежды по меркам клиента. Платья, костюмы, пальто, рубашки.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image"></div>
+                <div class="service-body">
+                    <h3>Ремонт одежды</h3>
+                    <p>Замена молний, ремонт швов, замена подкладки, реставрация изделий из различных материалов.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image"></div>
+                <div class="service-body">
+                    <h3>Подгонка по фигуре</h3>
+                    <p>Укорачивание, ушивание, расширение готовых изделий. Точная посадка по вашей фигуре.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image"></div>
+                <div class="service-body">
+                    <h3>Пошив штор</h3>
+                    <p>Изготовление штор, гардин, ламбрекенов по индивидуальным размерам и выбранной модели.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image"></div>
+                <div class="service-body">
+                    <h3>Химчистка и ВТО</h3>
+                    <p>Влажно-тепловая обработка изделий, утюжка, отпаривание. Приём вещей на чистку.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image"></div>
+                <div class="service-body">
+                    <h3>Корпоративные заказы</h3>
+                    <p>Пошив форменной одежды для организаций. Работаем по договору, возможен безналичный расчёт.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Прайс ========== -->
+<section id="prices">
+    <div class="section-title">
+        <h2>Прайс-лист</h2>
+        <div class="subtitle">актуальные цены на основные виды работ</div>
+    </div>
+    <div class="price-table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Наименование услуги</th>
+                    <th style="text-align: right;">Стоимость, руб.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Пошив платья</td><td>от 4 500</td></tr>
+                <tr><td>Пошив брюк</td><td>от 3 000</td></tr>
+                <tr><td>Пошив рубашки</td><td>от 2 500</td></tr>
+                <tr><td>Пошив пальто</td><td>от 8 000</td></tr>
+                <tr><td>Замена молнии</td><td>от 400</td></tr>
+                <tr><td>Укорачивание брюк</td><td>от 300</td></tr>
+                <tr><td>Ушивание изделия по боковым швам</td><td>от 600</td></tr>
+                <tr><td>Пошив штор (за 1 м.)</td><td>от 500</td></tr>
+                <tr><td>Утюжка изделия</td><td>от 200</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ========== Портфолио ========== -->
+<section id="portfolio">
+    <div class="portfolio-inner">
+        <div class="section-title">
+            <h2>Примеры наших работ</h2>
+            <div class="subtitle">галерея выполненных заказов</div>
+        </div>
+        <div class="portfolio">
+            <div class="portfolio-item"><span class="caption">Вечернее платье на заказ</span></div>
+            <div class="portfolio-item"><span class="caption">Мужской костюм-двойка</span></div>
+            <div class="portfolio-item"><span class="caption">Эскизы и подбор моделей</span></div>
+            <div class="portfolio-item"><span class="caption">Шторы для гостиной</span></div>
+            <div class="portfolio-item"><span class="caption">Подбор тканей и фурнитуры</span></div>
+            <div class="portfolio-item"><span class="caption">Работа с натуральными тканями</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Форма заявки ========== -->
+<section id="order">
+    <div class="section-title">
+        <h2>Оставить заявку</h2>
+        <div class="subtitle">мы свяжемся с вами в течение рабочего дня</div>
+    </div>
+    <form class="order-form" id="orderForm">
+        <div class="form-group">
+            <label for="name">Ваше имя *</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Телефон *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="form-group">
+            <label for="service">Выберите услугу</label>
+            <select id="service" name="service">
+                <option value="Пошив одежды">Пошив одежды</option>
+                <option value="Ремонт одежды">Ремонт одежды</option>
+                <option value="Подгонка по фигуре">Подгонка по фигуре</option>
+                <option value="Пошив штор">Пошив штор</option>
+                <option value="Другое">Другое</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="comment">Комментарий к заявке</label>
+            <textarea id="comment" name="comment"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+        <div class="form-message" id="formMessage"></div>
+    </form>
+</section>
+
+<!-- ========== Контакты ========== -->
+<section id="contacts" style="padding-top: 20px;">
+    <div class="section-title">
+        <h2>Как нас найти</h2>
+        <div class="subtitle">будем рады видеть вас в нашей мастерской</div>
+    </div>
+    <div class="contacts-grid">
+        <div class="contact-card">
+            <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h4>Адрес</h4>
+            <p>г. Москва,<br>ул. Швейная, д. 15, офис 2</p>
+        </div>
+        <div class="contact-card">
+            <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h4>Телефон</h4>
+            <p>+7 (495) 123-45-67</p>
+        </div>
+        <div class="contact-card">
+            <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <h4>Email</h4>
+            <p>info@atelier-siluet.ru</p>
+        </div>
+        <div class="contact-card">
+            <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h4>Режим работы</h4>
+            <p>Пн–Пт: 10:00 – 20:00<br>Сб: 10:00 – 18:00<br>Вс: выходной</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Подвал ========== -->
+<footer>
+    <div class="footer-logo">Ателье «<span>Силуэт</span>»</div>
+    <p>&copy; 2026 Все права защищены.</p>
+    <a href="#" class="admin-link" id="adminPanelLink">Панель администратора</a>
+</footer>
+
+<!-- Модальное окно: вход администратора -->
+<div class="modal-overlay" id="loginModal">
+    <div class="modal" style="max-width: 420px;">
+        <button class="modal-close" id="loginModalClose">&times;</button>
+        <h2>Вход в панель администратора</h2>
+        <div class="login-form">
+            <div class="login-error" id="loginError">Неверный логин или пароль</div>
+            <div class="form-group">
+                <label for="adminLogin">Логин</label>
+                <input type="text" id="adminLogin" placeholder="Введите логин">
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">Пароль</label>
+                <input type="password" id="adminPassword" placeholder="Введите пароль">
+            </div>
+            <button class="btn btn-primary" id="adminLoginBtn" style="width: 100%;">Войти</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно: панель администратора -->
+<div class="modal-overlay" id="adminModal">
+    <div class="modal">
+        <button class="modal-close" id="adminModalClose">&times;</button>
+        <h2>Панель администратора</h2>
+        <button class="btn-small btn-danger admin-logout" id="adminLogoutBtn">Выйти</button>
+        <div class="admin-stats" id="adminStats"></div>
+        <p class="admin-info">Список заявок, поступивших через форму на сайте:</p>
+        <div id="adminOrdersContainer"></div>
+    </div>
+</div>
+
+<script>
+// =============================================
+// Учётные данные администратора
+// =============================================
+var ADMIN_CREDENTIALS = {
+    login: 'admin',
+    password: 'admin123'
+};
+
+// =============================================
+// Работа с localStorage: хранение заявок
+// =============================================
+function getOrders() {
+    var data = localStorage.getItem('atelierOrders');
+    if (data) {
+        try { return JSON.parse(data); }
+        catch (e) { return []; }
+    }
+    return [];
+}
+function saveOrders(orders) {
+    localStorage.setItem('atelierOrders', JSON.stringify(orders));
+}
+function addOrder(order) {
+    var orders = getOrders();
+    order.id = Date.now();
+    order.created_at = new Date().toLocaleString('ru-RU');
+    order.status = 'Новая';
+    orders.push(order);
+    saveOrders(orders);
+    return order;
+}
+function updateOrderStatus(orderId, newStatus) {
+    var orders = getOrders();
+    for (var i = 0; i < orders.length; i++) {
+        if (orders[i].id === orderId) {
+            orders[i].status = newStatus;
+            break;
+        }
+    }
+    saveOrders(orders);
+}
+function deleteOrder(orderId) {
+    var orders = getOrders();
+    orders = orders.filter(function(o) { return o.id !== orderId; });
+    saveOrders(orders);
+}
+
+// =============================================
+// Валидация и обработка формы заявки
+// =============================================
+document.getElementById('orderForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var service = document.getElementById('service').value;
+    var comment = document.getElementById('comment').value.trim();
+    var message = document.getElementById('formMessage');
+
+    if (name.length < 2) {
+        message.textContent = 'Введите корректное имя (не менее 2 символов).';
+        message.className = 'form-message error';
+        message.style.display = 'block';
+        return;
+    }
+    var phonePattern = /^[+\d\s()-]{10,}$/;
+    if (!phonePattern.test(phone)) {
+        message.textContent = 'Введите корректный номер телефона.';
+        message.className = 'form-message error';
+        message.style.display = 'block';
+        return;
+    }
+
+    addOrder({
+        client_name: name,
+        phone: phone,
+        service: service,
+        comment: comment
+    });
+
+    message.textContent = 'Заявка отправлена! Мы свяжемся с вами в течение рабочего дня.';
+    message.className = 'form-message success';
+    message.style.display = 'block';
+    document.getElementById('orderForm').reset();
+});
+
+// =============================================
+// Плавная прокрутка по якорным ссылкам
+// =============================================
+document.querySelectorAll('nav a').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        var target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});
+
+// =============================================
+// Авторизация администратора
+// =============================================
+var isAdminLoggedIn = false;
+if (sessionStorage.getItem('adminSession') === 'active') {
+    isAdminLoggedIn = true;
+}
+
+document.getElementById('adminPanelLink').addEventListener('click', function(e) {
+    e.preventDefault();
+    if (isAdminLoggedIn) openAdminPanel();
+    else openLoginModal();
+});
+
+function openLoginModal() {
+    document.getElementById('loginModal').classList.add('active');
+    document.getElementById('loginError').style.display = 'none';
+    document.getElementById('adminLogin').value = '';
+    document.getElementById('adminPassword').value = '';
+    document.getElementById('adminLogin').focus();
+}
+function closeLoginModal() {
+    document.getElementById('loginModal').classList.remove('active');
+}
+document.getElementById('loginModalClose').addEventListener('click', closeLoginModal);
+
+document.getElementById('adminLoginBtn').addEventListener('click', function() {
+    var login = document.getElementById('adminLogin').value.trim();
+    var password = document.getElementById('adminPassword').value;
+    if (login === ADMIN_CREDENTIALS.login && password === ADMIN_CREDENTIALS.password) {
+        isAdminLoggedIn = true;
+        sessionStorage.setItem('adminSession', 'active');
+        closeLoginModal();
+        openAdminPanel();
+    } else {
+        document.getElementById('loginError').style.display = 'block';
+    }
+});
+
+document.getElementById('adminPassword').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') document.getElementById('adminLoginBtn').click();
+});
+
+// =============================================
+// Панель администратора
+// =============================================
+function openAdminPanel() {
+    renderAdminOrders();
+    document.getElementById('adminModal').classList.add('active');
+}
+function closeAdminPanel() {
+    document.getElementById('adminModal').classList.remove('active');
+}
+document.getElementById('adminModalClose').addEventListener('click', closeAdminPanel);
+document.getElementById('adminLogoutBtn').addEventListener('click', function() {
+    isAdminLoggedIn = false;
+    sessionStorage.removeItem('adminSession');
+    closeAdminPanel();
+});
+
+function renderAdminOrders() {
+    var orders = getOrders();
+    var container = document.getElementById('adminOrdersContainer');
+    var statsContainer = document.getElementById('adminStats');
+
+    var totalOrders = orders.length;
+    var newOrders = orders.filter(function(o) { return o.status === 'Новая'; }).length;
+    var inProgressOrders = orders.filter(function(o) { return o.status === 'В работе'; }).length;
+    var doneOrders = orders.filter(function(o) { return o.status === 'Выполнена'; }).length;
+
+    statsContainer.innerHTML =
+        '<div class="stat-card"><div class="stat-number">' + totalOrders + '</div><div class="stat-label">Всего заявок</div></div>' +
+        '<div class="stat-card"><div class="stat-number">' + newOrders + '</div><div class="stat-label">Новых</div></div>' +
+        '<div class="stat-card"><div class="stat-number">' + inProgressOrders + '</div><div class="stat-label">В работе</div></div>' +
+        '<div class="stat-card"><div class="stat-number">' + doneOrders + '</div><div class="stat-label">Выполнено</div></div>';
+
+    if (orders.length === 0) {
+        container.innerHTML = '<div class="no-orders">Заявок пока нет</div>';
+        return;
+    }
+
+    var reversedOrders = orders.slice().reverse();
+    var html = '<table class="admin-orders-table">';
+    html += '<thead><tr><th>№</th><th>Дата</th><th>Имя</th><th>Телефон</th><th>Услуга</th><th>Комментарий</th><th>Статус</th><th>Действия</th></tr></thead>';
+    html += '<tbody>';
+
+    for (var i = 0; i < reversedOrders.length; i++) {
+        var order = reversedOrders[i];
+        var statusColor = '';
+        if (order.status === 'Новая') statusColor = 'color: #856404;';
+        if (order.status === 'В работе') statusColor = 'color: #0c5460;';
+        if (order.status === 'Выполнена') statusColor = 'color: #155724;';
+
+        html += '<tr>';
+        html += '<td>' + (orders.length - i) + '</td>';
+        html += '<td>' + order.created_at + '</td>';
+        html += '<td>' + escapeHtml(order.client_name) + '</td>';
+        html += '<td>' + escapeHtml(order.phone) + '</td>';
+        html += '<td>' + escapeHtml(order.service) + '</td>';
+        html += '<td>' + (order.comment ? escapeHtml(order.comment) : '–') + '</td>';
+        html += '<td style="' + statusColor + ' font-weight: bold;">' + order.status + '</td>';
+        html += '<td>';
+        if (order.status === 'Новая') {
+            html += '<button class="btn-small" onclick="changeStatus(' + order.id + ', \'В работе\')">В работу</button>';
+        }
+        if (order.status === 'В работе') {
+            html += '<button class="btn-small btn-success" onclick="changeStatus(' + order.id + ', \'Выполнена\')">Выполнена</button>';
+        }
+        html += '<button class="btn-small btn-danger" onclick="removeOrder(' + order.id + ')">Удалить</button>';
+        html += '</td>';
+        html += '</tr>';
+    }
+    html += '</tbody></table>';
+    container.innerHTML = html;
+}
+
+function changeStatus(orderId, newStatus) {
+    updateOrderStatus(orderId, newStatus);
+    renderAdminOrders();
+}
+function removeOrder(orderId) {
+    if (confirm('Удалить заявку?')) {
+        deleteOrder(orderId);
+        renderAdminOrders();
+    }
+}
+function escapeHtml(text) {
+    var div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) overlay.classList.remove('active');
+    });
+});
+</script>
+
+</body>
+</html>
